@@ -1,0 +1,6 @@
+../Core/Src/motion.c:18:6:spin_right	16	static
+../Core/Src/motion.c:29:6:spin_left	16	static
+../Core/Src/motion.c:40:6:spin_180	120	static
+../Core/Src/motion.c:61:6:move_forward	32	static
+../Core/Src/motion.c:87:6:turn_R_smooth	16	static
+../Core/Src/motion.c:106:6:turn_L_smooth	16	static

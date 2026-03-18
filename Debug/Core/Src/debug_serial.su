@@ -1,0 +1,4 @@
+../Core/Src/debug_serial.c:24:6:debug_log_init	8	static
+../Core/Src/debug_serial.c:35:13:_send_next	8	static
+../Core/Src/debug_serial.c:47:6:debug_log_send	16	static,ignoring_inline_asm
+../Core/Src/debug_serial.c:75:6:debug_log_tx_done	8	static

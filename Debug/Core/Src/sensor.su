@@ -1,0 +1,7 @@
+../Core/Src/sensor.c:33:24:median5_u16	24	static
+../Core/Src/sensor.c:73:13:emitter_on	16	static
+../Core/Src/sensor.c:94:13:emitter_off	16	static
+../Core/Src/sensor.c:115:14:sm_emitter_adc	8	static
+../Core/Src/sensor.c:154:6:Get_Sensor_Value	40	static
+../Core/Src/sensor.c:190:7:update_wall_sensor	16	static
+../Core/Src/sensor.c:235:6:HAL_TIM_PeriodElapsedCallback	16	static

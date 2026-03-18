@@ -1,0 +1,9 @@
+../Core/Src/encoder.c:11:6:Encoder_Init	8	static
+../Core/Src/encoder.c:17:6:Encoder_Reset	4	static
+../Core/Src/encoder.c:23:9:Get_Encoder_Left	4	static
+../Core/Src/encoder.c:28:9:Get_Encoder_Right	4	static
+../Core/Src/encoder.c:32:16:Get_Delta_Encoder_Left	16	static
+../Core/Src/encoder.c:41:16:Get_Delta_Encoder_Right	16	static
+../Core/Src/encoder.c:50:6:Encoder_Update	16	static
+../Core/Src/encoder.c:58:7:Real_Pos_Increment	4	static
+../Core/Src/encoder.c:63:7:Real_Position	4	static

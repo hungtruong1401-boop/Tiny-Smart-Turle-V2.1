@@ -1,0 +1,16 @@
+../Core/Src/profile.c:9:6:Reset_Rotation	1
+../Core/Src/profile.c:19:6:Reset_Forward	1
+../Core/Src/profile.c:28:6:Start	4
+../Core/Src/profile.c:54:6:Update	10
+../Core/Src/profile.c:106:6:Stop	1
+../Core/Src/profile.c:113:6:is_finished	1
+../Core/Src/profile.c:118:7:Get_Braking_Distance	1
+../Core/Src/profile.c:123:7:position	1
+../Core/Src/profile.c:130:7:speed	1
+../Core/Src/profile.c:136:7:acceleration	1
+../Core/Src/profile.c:143:7:increment	1
+../Core/Src/profile.c:150:6:adjust_position	1
+../Core/Src/profile.c:156:6:set_state	1
+../Core/Src/profile.c:161:7:set_speed	1
+../Core/Src/profile.c:166:6:set_target_speed	1
+../Core/Src/profile.c:171:6:set_position	1

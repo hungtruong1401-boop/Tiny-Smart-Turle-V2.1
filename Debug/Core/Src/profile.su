@@ -1,0 +1,16 @@
+../Core/Src/profile.c:9:6:Reset_Rotation	16	static,ignoring_inline_asm
+../Core/Src/profile.c:19:6:Reset_Forward	16	static,ignoring_inline_asm
+../Core/Src/profile.c:28:6:Start	24	static
+../Core/Src/profile.c:54:6:Update	24	static
+../Core/Src/profile.c:106:6:Stop	16	static
+../Core/Src/profile.c:113:6:is_finished	16	static
+../Core/Src/profile.c:118:7:Get_Braking_Distance	24	static
+../Core/Src/profile.c:123:7:position	24	static
+../Core/Src/profile.c:130:7:speed	24	static
+../Core/Src/profile.c:136:7:acceleration	24	static
+../Core/Src/profile.c:143:7:increment	24	static
+../Core/Src/profile.c:150:6:adjust_position	16	static
+../Core/Src/profile.c:156:6:set_state	16	static
+../Core/Src/profile.c:161:7:set_speed	16	static
+../Core/Src/profile.c:166:6:set_target_speed	16	static
+../Core/Src/profile.c:171:6:set_position	16	static

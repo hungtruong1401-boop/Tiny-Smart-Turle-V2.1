@@ -1,0 +1,4 @@
+../Core/Src/debug_serial.c:24:6:debug_log_init	1
+../Core/Src/debug_serial.c:35:13:_send_next	3
+../Core/Src/debug_serial.c:47:6:debug_log_send	3
+../Core/Src/debug_serial.c:75:6:debug_log_tx_done	1

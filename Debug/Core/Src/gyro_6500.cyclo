@@ -1,0 +1,9 @@
+../Core/Src/gyro_6500.c:14:13:MPU_Write	1
+../Core/Src/gyro_6500.c:24:13:MPU_Read	1
+../Core/Src/gyro_6500.c:33:6:MPU_Init	2
+../Core/Src/gyro_6500.c:60:6:MPU_ReadGyroRaw	1
+../Core/Src/gyro_6500.c:72:6:MPU_Calibrate	2
+../Core/Src/gyro_6500.c:93:6:MPU_Update	1
+../Core/Src/gyro_6500.c:105:6:MPU_Reset	1
+../Core/Src/gyro_6500.c:112:7:Real_Angle	1
+../Core/Src/gyro_6500.c:117:7:Real_Ang_Increment	1
