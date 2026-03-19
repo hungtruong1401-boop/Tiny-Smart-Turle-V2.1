@@ -10,25 +10,19 @@
 #define SL_Sensor 3 //CH4
 #define FL_Sensor 4 //CH5
 #define STEERING_ADJUST_LIMIT 20
-#define LEFT_THRESHOLD   5.0f//guong nhan biet tuong
-#define FRONT_THRESHOLD 2.5f //Nguong nhan biet tuong
-#define RIGHT_THRESHOLD 2.5f //Nguong nhan biet tuong
-#define RIGHT_OK        10.0f//GHT MAX (nguong mong muon de di giua tuong)
-#define LEFT_OK         10.0f //LEFT MAX
+#define LEFT_THRESHOLD  3.0f//guong nhan biet tuong
+#define FRONT_THRESHOLD 2.0f //Nguong nhan biet tuong
+#define RIGHT_THRESHOLD 3.0f //Nguong nhan biet tuong
+#define RIGHT_OK        9.0f//GHT MAX (nguong mong muon de di giua tuong)
+#define LEFT_OK         9.0f //LEFT MAX
 #define FRONT_DISABLE_STEERING_THRESHOLD 20.0f
 #define WALL_ERROR_LIMIT 15.0f
-/* thêm gần đầu sensor.c */
 #define USE_MEDIAN_SR 1
 #define USE_MEDIAN_SL 1
-
-static inline uint16_t median3_u16(uint16_t a, uint16_t b, uint16_t c)
-{
-    uint16_t t;
-    if (a > b) { t = a; a = b; b = t; }
-    if (b > c) { t = b; b = c; c = t; }
-    if (a > b) { t = a; a = b; b = t; }
-    return b;
-}
+#define USE_MEDIAN_FR 1
+#define USE_MEDIAN_FL 1
+#define SIDE_MEDIAN_WINDOW 5
+#define FRONT_MEDIAN_WINDOW 5
 
 static inline uint16_t median5_u16(uint16_t a, uint16_t b, uint16_t c, uint16_t d, uint16_t e)
 {
@@ -47,8 +41,14 @@ static inline uint16_t median5_u16(uint16_t a, uint16_t b, uint16_t c, uint16_t 
     return c;
 }
 
-static uint16_t sr_hist[5] = {0}, sl_hist[5] = {0};
-static uint8_t side_idx = 0, side_fill = 0;
+static uint16_t sr_hist[SIDE_MEDIAN_WINDOW] = {0};
+static uint16_t sl_hist[SIDE_MEDIAN_WINDOW] = {0};
+static uint16_t fr_hist[FRONT_MEDIAN_WINDOW] = {0};
+static uint16_t fl_hist[FRONT_MEDIAN_WINDOW] = {0};
+static uint8_t side_idx = 0;
+static uint8_t side_fill = 0;
+static uint8_t front_idx = 0;
+static uint8_t front_fill = 0;
 
 extern ADC_HandleTypeDef hadc1;
 extern TIM_HandleTypeDef htim1;
@@ -165,42 +165,73 @@ void Get_Sensor_Value(void)
 			sensor_diff[i] = sensor_on[i] - sensor_off[i];
 		}
 	}
-	/* trong Get_Sensor_Value(), sau khi tính sensor_diff[] */
-uint16_t sr_raw = sensor_diff[1];
-uint16_t sl_raw = sensor_diff[2];
 
-sr_hist[side_idx] = sr_raw;
-sl_hist[side_idx] = sl_raw;
-if (side_fill < 5) side_fill++;
+    uint16_t fr_raw = sensor_diff[0];
+    uint16_t sr_raw = sensor_diff[1];
+    uint16_t sl_raw = sensor_diff[2];
+    uint16_t fl_raw = sensor_diff[3];
 
-uint16_t sr_f = (side_fill < 5) ? sr_raw : median5_u16(sr_hist[0], sr_hist[1], sr_hist[2], sr_hist[3], sr_hist[4]);
-uint16_t sl_f = (side_fill < 5) ? sl_raw : median5_u16(sl_hist[0], sl_hist[1], sl_hist[2], sl_hist[3], sl_hist[4]);
-side_idx = (side_idx + 1) % 5;
+    fr_hist[front_idx] = fr_raw;
+    fl_hist[front_idx] = fl_raw;
+    if (front_fill < FRONT_MEDIAN_WINDOW)
+    {
+        front_fill++;
+    }
+    front_idx++;
+    if (front_idx >= FRONT_MEDIAN_WINDOW)
+    {
+        front_idx = 0;
+    }
 
-FR = sensor_diff[0] * 0.01f;
-SR = (USE_MEDIAN_SR ? sr_f : sr_raw) * 0.01f;
-SL = (USE_MEDIAN_SL ? sl_f : sl_raw) * 0.01f;
-FL = sensor_diff[3] * 0.01f;
-	/*FR = sensor_diff[0]*0.01f;
-	SR = sensor_diff[1]*0.01f;
-	SL = sensor_diff[2]*0.01f;
-	FL = sensor_diff[3]*0.01f;*/
+    sr_hist[side_idx] = sr_raw;
+    sl_hist[side_idx] = sl_raw;
+    if (side_fill < SIDE_MEDIAN_WINDOW)
+    {
+        side_fill++;
+    }
+    side_idx++;
+    if (side_idx >= SIDE_MEDIAN_WINDOW)
+    {
+        side_idx = 0;
+    }
+
+    uint16_t fr_f = (front_fill < FRONT_MEDIAN_WINDOW)
+        ? fr_raw
+        : median5_u16(fr_hist[0], fr_hist[1], fr_hist[2], fr_hist[3], fr_hist[4]);
+    uint16_t fl_f = (front_fill < FRONT_MEDIAN_WINDOW)
+        ? fl_raw
+        : median5_u16(fl_hist[0], fl_hist[1], fl_hist[2], fl_hist[3], fl_hist[4]);
+    uint16_t sr_f = (side_fill < SIDE_MEDIAN_WINDOW)
+        ? sr_raw
+        : median5_u16(sr_hist[0], sr_hist[1], sr_hist[2], sr_hist[3], sr_hist[4]);
+    uint16_t sl_f = (side_fill < SIDE_MEDIAN_WINDOW)
+        ? sl_raw
+        : median5_u16(sl_hist[0], sl_hist[1], sl_hist[2], sl_hist[3], sl_hist[4]);
+
+
+ (USE_MEDIAN_FR ? fr_f : fr_raw) * 0.01f;
+    SR = (USE_MEDIAN_SR ? sr_f : sr_raw) * 0.01f;
+    SL = (USE_MEDIAN_SL ? sl_f : sl_raw) * 0.01f;
+    FL = (USE_MEDIAN_FL ? fl_f : fl_raw) * 0.01f;
 }
 
 float update_wall_sensor()
 {
-  g_left_wall_present = (float)SL > LEFT_THRESHOLD;
-  g_right_wall_present = (float)SR > RIGHT_THRESHOLD;
-  g_front_wall_present = ((float)FR > FRONT_THRESHOLD &&(float) FL > FRONT_THRESHOLD);
+  g_left_wall_present = (float)SL >= LEFT_THRESHOLD;
+  g_right_wall_present = (float)SR >= RIGHT_THRESHOLD;
+  g_front_wall_present = ((float)FR >= FRONT_THRESHOLD ||(float) FL >= FRONT_THRESHOLD);
 	
 	
   float right_error = SR - RIGHT_OK;
   float left_error = SL - LEFT_OK ;
+
+  // CO HAI TUONG
   if (g_left_wall_present && g_right_wall_present)
 	{
-      wall_error = (right_error - left_error) * 0.5f;
+      wall_error = right_error * 0.4f - left_error * 0.6f;
 	}
 
+  // CHI CO 1 TRONG 2 TUONG
 	else if (g_left_wall_present) 
 	{
     wall_error = -3.0f *  left_error;
@@ -211,7 +242,8 @@ float update_wall_sensor()
     wall_error = 2.0 * right_error;
 	}
 
-	else
+  //KHONG CO TUONG
+	else if(g_left_wall_present == 0 && g_right_wall_present == 0)
   {
     wall_error = 0;
   }  // the side sensors are not reliable close to a wall ahead.

@@ -1,8 +1,8 @@
-../Core/Src/motor.c:35:6:Motor_Init	1
-../Core/Src/motor.c:43:6:Motor_Left	3
-../Core/Src/motor.c:63:6:Motor_Right	3
-../Core/Src/motor.c:83:6:Motor_Stop	1
-../Core/Src/motor.c:88:6:reset_motor_controller	1
-../Core/Src/motor.c:97:7:position_controller	1
-../Core/Src/motor.c:107:7:angle_controller	1
-../Core/Src/motor.c:118:6:update_motor_controllers	5
+../Core/Src/motor.c:36:6:Motor_Init	1
+../Core/Src/motor.c:44:6:Motor_Left	3
+../Core/Src/motor.c:64:6:Motor_Right	3
+../Core/Src/motor.c:84:6:Motor_Stop	1
+../Core/Src/motor.c:89:6:reset_motor_controller	1
+../Core/Src/motor.c:98:7:position_controller	1
+../Core/Src/motor.c:108:7:angle_controller	1
+../Core/Src/motor.c:119:6:update_motor_controllers	5

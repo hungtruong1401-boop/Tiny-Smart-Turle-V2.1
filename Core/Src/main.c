@@ -149,7 +149,7 @@ void maze_search_run(void)
     LOG_INFO("SEARCH START");
 
     /* ═══════ 4. Di nua o den sensing point (bien (0,0)↔(0,1)) ═══════ */
-    move_forward(90, 700, 0);
+    move_forward(90, 350, 350);
 
     /* ═══════ 5. Vong lap chinh — robot dang o sensing point ═══════ */
     while (1) {
@@ -157,6 +157,7 @@ void maze_search_run(void)
         /* 5a. Kiem tra o hien tai co la dich khong */
         if (maze_at_goal()) {
             LOG_INFO("GOAL REACHED!");
+            reset_motor_controller();
             Motor_Stop();
             maze_save_flash();
             maze_print_map_start();
@@ -182,6 +183,7 @@ void maze_search_run(void)
         maze_step_forward();
 
         /* 5c. Doc sensor, cap nhat tuong o moi */
+      //  HAL_Delay(1);
         update_wall_sensor();
         maze_update_walls(g_front_wall_present,
                           g_left_wall_present,
@@ -205,22 +207,24 @@ void maze_search_run(void)
             case 1:  /* Re phai — smooth turn */
                 maze_turn_right();
                 //turn_R_smooth();
-                move_forward(68,350, 0);
+                move_forward(34,350, 0);
                 Motor_Stop();
                 spin_right();
-                move_forward(65,350, 350);
+                move_forward(70,350, 350);
                 break;
             case 3:  /* Re trai — smooth turn */
                 maze_turn_left();
                 //turn_L_smooth();
-                move_forward(68,350, 0);
+                move_forward(30,350, 0);
                 Motor_Stop();
                 spin_left ();
-                move_forward(65,350, 350);
+                move_forward(68 ,350, 350);
                 break;
             case 2:  /* Quay dau 180° */
                 maze_turn_around();
+                move_forward(30 ,350, 0);
                 spin_180();
+                move_forward(30,650, 350);
                 //move_forward(70,700, 0);
                 break;
         }
@@ -276,7 +280,7 @@ int main(void)
 
   HAL_Delay(2000);
   
-  maze_search_run();
+   maze_search_run();
 	
   /* USER CODE END 2 */
 
@@ -287,7 +291,7 @@ int main(void)
   {
     /* USER CODE END WHILE */
 
-   maze_print_map_tick();
+ maze_print_map_tick();
    // move_forward(1200, 700, 0);
     /* USER CODE BEGIN 3
     LOG_DATA(" FR=%u,SR=%u,SL=%u,FL=%u", FR, SR, SL, FL);
@@ -328,7 +332,8 @@ move_forward(180,350, 350);
 move_forward(180,350, 350);
 move_forward(180,350, 350);
 move_forward(180,350, 350);
-move_forward(180,350, 350);
+//move_forward(200,350, 350);
+	  spin_right();
 Motor_Stop();
 	  break;*/
   }

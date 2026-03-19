@@ -7,16 +7,17 @@
 #include "gyro_6500.h"
 #define Kp_fwd 80.0f
 #define Ki_fwd 0
-#define Kd_fwd 0.1f
+#define Kd_fwd 0.01f
 #define Kp_rot 150.0f
 #define Ki_rot 0
-#define Kd_rot 0.225f
+#define Kd_rot 0.025f
 #define MOUSE_RADIUS 40 //mm
 #define PI 3.14
 #define CLAMP(x, min, max)  ((x) < (min) ? (min) : ((x) > (max) ? (max) : (x)))
 #define PWM_TO_V 2.7f
 
 extern TIM_HandleTypeDef htim3;
+extern volatile bool pid_controll;
 float g_left_motor_volts;
 float g_right_motor_volts;
 
@@ -102,7 +103,7 @@ float position_controller() {
   return output;
 }
 
-#define STEERING_KP  40.25f
+#define STEERING_KP  60.25f
 
 float angle_controller(float error_wall_sensor) {
   s_rot_error += increment(&rotation) - Real_Ang_Increment();
@@ -117,7 +118,7 @@ float angle_controller(float error_wall_sensor) {
 
 void update_motor_controllers(float steering_adjustment)
 {
-	
+
   float pos_output = position_controller();
   float rot_output = angle_controller(steering_adjustment);
   g_rot_output = rot_output;

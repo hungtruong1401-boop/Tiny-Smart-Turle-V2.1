@@ -17,13 +17,13 @@ extern volatile float g_rot_output;
 
 void spin_right(void)
 {
-    g_steering_enabled = false;
- //   Reset_Forward(&forward, 0);
-    Reset_Rotation(&rotation, 0);
-    Start(&rotation, -87.775f, 300, 0, 350);
-    while (!is_finished(&rotation));
-    reset_motor_controller();
-    Motor_Stop();
+	g_steering_enabled = false;
+	  //  Reset_Forward(&forward, 0);
+	    Reset_Rotation(&rotation, 0);
+	    Start(&rotation,-90, 300, 0, 350);
+	    while (!is_finished(&rotation));
+	    reset_motor_controller();
+	    Motor_Stop();
 }
 
 void spin_left(void)
@@ -31,7 +31,7 @@ void spin_left(void)
     g_steering_enabled = false;
   //  Reset_Forward(&forward, 0);
     Reset_Rotation(&rotation, 0);
-    Start(&rotation, 88, 300, 0, 350);
+    Start(&rotation, 90, 300, 0, 350);
     while (!is_finished(&rotation));
     reset_motor_controller();
     Motor_Stop();
@@ -42,14 +42,14 @@ void spin_180(void)
     g_steering_enabled = false;
     Reset_Forward(&forward,0);
     Reset_Rotation(&rotation,0); 
-    Start(&rotation, -88.8f, 300, 0, 350);
+    Start(&rotation, -90, 300, 0, 350);
     while(!is_finished(&rotation));
     LOG_DATA("FR=%u,SR=%u,SL=%u,FL=%u", FR, SR, SL, FL);
     reset_motor_controller();
     Motor_Stop();
     Reset_Forward(&forward,0);
     Reset_Rotation(&rotation,0);
-    Start(&rotation, -86.5f, 300, 0, 350);
+    Start(&rotation, -90, 300, 0, 350);
     while(!is_finished(&rotation));
     LOG_DATA("FR=%u,SR=%u,SL=%u,FL=%u", FR, SR, SL, FL);
     reset_motor_controller();
@@ -68,7 +68,7 @@ void move_forward(float distance, float top_speed, float end_speed)
     while(!is_finished(&forward))
     {
         // Neu FR hoac FL > 12 thi ket thuc move_forward
-        if(FL > 27 && FR > 27)
+        if(FL >= 20  || FR >=  20)
         {
             set_state(&forward, FINISHED);  // Giam toc do 0
             break;  // Thoat khoi while loop
